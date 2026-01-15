@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: data-lab-postgres
+    environment:
+      - POSTGRES_USER=labuser
+      - POSTGRES_PASSWORD=labpass
+      - POSTGRES_DB=labdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  adminer:
+    image: adminer
+    container_name: data-lab-adminer
+    depends_on:
+      - postgres
+    ports:
+      - "8081:8080"
+    restart: unless-stopped
